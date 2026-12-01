@@ -39,7 +39,7 @@
                 rules = ./rules.lua;
                 keybinds = replacePkgs ./keybinds.lua {
                     inherit googleLensSearch;
-                    inherit (pkgs) hyprpicker hyprshutdown;
+                    inherit (pkgs) hyprpicker hyprshutdown feh;
 
                     noctalia = config.programs.noctalia.package;
                     calculator = config.programs.qalculate.package;

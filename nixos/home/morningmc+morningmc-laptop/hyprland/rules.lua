@@ -160,3 +160,15 @@ hl.window_rule({
 	immediate = true,
 	fullscreen = true,
 })
+
+-- Make image overlays floating & pinned
+hl.window_rule({
+	match = { class = "feh" },
+	float = true,
+	pin = true,
+
+	-- Disables unnecessary decorations
+	opaque = true,
+	no_dim = true,
+	no_blur = true,
+})

@@ -9,9 +9,18 @@ local browser = "brave"
 local file_manager = "dolphin"
 
 ------------ Helper functions ------------
--- Construct Noctalia IPC dispatcher
+-- Construct a Noctalia IPC dispatcher
 local noctalia_msg = function(command)
 	return hl.dsp.exec_cmd("@noctalia@ msg " .. command)
+end
+
+-- Construct a Noctalia IPC dispatcher that requests to pipe a regional screenshot to a specific command
+local noctalia_pipe_screenshot = function(command)
+	return noctalia_msg(
+		"screenshot-region "
+		.. "--no-save-to-file --no-copy-to-clipboard " -- Do not pollute the screenshot anywhere
+		.. "--pipe-to-command --pipe-command '" .. command .. "'" -- Only pipe to the command
+	)
 end
 
 -- Construct dispatcher that configures the active workspace's layout
@@ -117,11 +126,10 @@ hl.define_submap("screenshot", "reset", function()
 	hl.bind("SHIFT + E", noctalia_msg("screenshot-window"))
 
 	-- Take regional screenshot & search on Google Lens
-	hl.bind("R", noctalia_msg(
-		"screenshot-region "
-		.. "--no-save-to-file --no-copy-to-clipboard " -- Do not pollute the screenshot anywhere
-		.. "--pipe-to-command --pipe-command @googleLensSearch@" -- Only pipe to the search script
-	))
+	hl.bind("R", noctalia_pipe_screenshot("@googleLensSearch@"))
+
+	-- Take regional screenshot & pin it on the screen
+	hl.bind("D", noctalia_pipe_screenshot("@feh@ -"))
 
 	-- Take full-screen screenshot for current monitor
 	hl.bind("F", noctalia_msg("screenshot-fullscreen"))
