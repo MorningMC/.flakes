@@ -128,6 +128,9 @@ hl.define_submap("screenshot", "reset", function()
 	-- Take regional screenshot & search on Google Lens
 	hl.bind("R", noctalia_pipe_screenshot("@googleLensSearch@"))
 
+	-- Take regional screenshot & extract text to clipboard
+	hl.bind("SHIFT + R", noctalia_pipe_screenshot("@ocrProcess@"))
+
 	-- Take regional screenshot & pin it on the screen
 	hl.bind("D", noctalia_pipe_screenshot("@feh@ -"))
 

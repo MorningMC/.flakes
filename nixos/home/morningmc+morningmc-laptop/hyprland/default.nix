@@ -31,6 +31,16 @@
                         config.programs.noctalia.package # Requires Noctalia IPC
                     ];
                 };
+                ocrProcess = pkgs.writers.writePython3Bin "ocr-process" {
+                    # Declare Python dependencies
+                    libraries = with pkgs.python3Packages; [
+                        rapidocr
+                        pyperclip
+                    ];
+
+                    # Inject Noctalia to PATH
+                    makeWrapperArgs = [ "--prefix" "PATH" ":" (lib.getExe config.programs.noctalia.package) ];
+                } ./ocr-process.py;
             in
             {
                 general = ./general.lua;
@@ -38,7 +48,7 @@
                 autostart = ./autostart.lua;
                 rules = ./rules.lua;
                 keybinds = replacePkgs ./keybinds.lua {
-                    inherit googleLensSearch;
+                    inherit googleLensSearch ocrProcess;
                     inherit (pkgs) hyprpicker hyprshutdown feh;
 
                     noctalia = config.programs.noctalia.package;
