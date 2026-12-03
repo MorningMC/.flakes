@@ -6,6 +6,9 @@
     };
 in
 {
+    # Make user Nix profiles respect XDG base directories
+    home-manager.users.morningmc.nix.assumeXdg = config.home-manager.users.morningmc.home.preferXdgDirectories;
+
     # Enable NH command helper
     programs.nh = {
         enable = true;

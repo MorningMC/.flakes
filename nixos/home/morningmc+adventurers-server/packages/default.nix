@@ -1,10 +1,6 @@
 { lib, pkgs, ... }: {
     # Specify authorized OpenSSH public keys
-    users.users.morningmc.openssh.authorizedKeys.keys = [
-        (builtins.readFile ./id_ed25519.pub)
-        (builtins.readFile ./id_rsa.pub)
-    ];
-
+    users.users.morningmc.openssh.authorizedKeys.keyFiles = [ ./id_ed25519.pub ./id_rsa.pub ];
 
     home-manager.users.morningmc.programs = {
         # Display some sort of MOTD on SSH login
