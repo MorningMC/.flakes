@@ -46,6 +46,7 @@ in
     "frp-adventurers.env.age" # FRP adventurers instance network secret
     "cloudflare-token-adventurers-server-ddns.age" # Cloudflare account token for DDNS
     "playit-adventurers-server.toml.age" # Playit `adventurers-server` tunnel secret key
+    "nix-serve-private-key.age" # The secret key `nix-serve` used for signing derivation data
 ]) //
 
 # Secret files in home/morningmc+morningmc-laptop
