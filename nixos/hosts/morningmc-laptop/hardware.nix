@@ -72,7 +72,6 @@
     # Declare presistent files & directories outside mount points
     environment.persistence."/var/persistent".directories = [
         "/etc/NetworkManager/system-connections"
-        "/etc/wpa_supplicant"
     ];
     environment.persistence."/var/persistent".files = [
         "/etc/machine-id"
