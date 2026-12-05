@@ -22,6 +22,7 @@
 
         # Gaming
         hmcl # Minecraft launcher
+        osu-lazer-bin
     ];
 
     # Enable Clash Verge Rev
