@@ -150,6 +150,42 @@ hl.define_submap("screenshot", "reset", function()
 	hl.bind("catchall", hl.dsp.submap("reset"), { release = true })
 end)
 
+------ Cursor control
+-- Enter cursor submap
+hl.bind(main_mod .. " + C", function()
+	hl.exec_cmd("pkill wl-kbptr") -- Clear already-started wl-kbptr instance
+	hl.dispatch(hl.dsp.submap("cursor"))
+end)
+
+-- Declare cursor submap
+hl.define_submap("cursor", "reset", function()
+	-- Define wl-kbptr's modes
+	local kbptr_modes = {
+		F = "floating",
+		D = "floating,bisect",
+		R = "tile",
+		E = "tile,bisect",
+	}
+
+	-- Specify common options
+	local common_options = " -o mode_floating.source=detect" -- Automatically detect the clickable areas
+
+	-- Implement the defined keybinds
+	for key, modes in pairs(kbptr_modes) do
+		-- Normal keybinds only move the cursor
+		hl.bind(key, hl.dsp.exec_cmd("@wl-kbptr@ -o modes=" .. modes .. common_options))
+
+		-- Keybinds with SHIFT also triggers a click
+		hl.bind("SHIFT + " .. key, hl.dsp.exec_cmd("@wl-kbptr@ -o modes=" .. modes .. ",click" .. common_options))
+
+		-- Keybinds with CTRL simulates a drag
+		hl.bind("CTRL + " .. key, hl.dsp.exec_cmd("@wl-kbptr@ -o modes=" .. modes .. " --drag" .. common_options))
+	end
+
+	-- Escape from cursor submap (trigger when key release)
+	hl.bind("catchall", hl.dsp.submap("reset"), { release = true })
+end)
+
 ------ Layout selection
 -- Enter layout submap
 hl.bind(main_mod .. " + SHIFT + C", function()

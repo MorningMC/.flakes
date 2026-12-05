@@ -53,6 +53,14 @@
 
                     noctalia = config.programs.noctalia.package;
                     calculator = config.programs.qalculate.package;
+                    wl-kbptr = pkgs.wl-kbptr.overrideAttrs {
+                        src = pkgs.fetchFromGitHub {
+                            owner = "moverest";
+                            repo = "wl-kbptr";
+                            rev = "6ef84f398816b7a007ba969047e43d095f332175";
+                            hash = "sha256-nprdHawJqZK0zL0XcHuxmJquDLPKjl1z0rx5cRbkDe0=";
+                        };
+                    };
                 };
                 monitors = ./monitors.lua;
                 gestures = ./gestures.lua;
