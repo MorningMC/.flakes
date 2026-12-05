@@ -22,7 +22,7 @@
                 # Declare shell scripts used
                 googleLensSearch = pkgs.writeShellApplication {
                     name = "google-lens-search";
-                    text = builtins.readFile ./google-lens-search.sh;
+                    text = ./google-lens-search.sh;
                     runtimeInputs = with pkgs; [
                         curl
                         jq
