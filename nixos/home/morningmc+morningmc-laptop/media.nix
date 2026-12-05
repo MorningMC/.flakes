@@ -9,7 +9,7 @@
         playerctl # MPRIS CLI controller
     ];
 
-    home-manager.users.morningmc = { config, ... }: {
+    home-manager.users.morningmc = { config, osConfig, lib, ... }: {
         services = {
             # Enable Music Player Daemon
             mpd = {
@@ -36,6 +36,10 @@
                     }
                 '';
             };
+
+            # Enable FluidSynth daemon
+            fluidsynth.enable = true;
+            fluidsynth.soundService = lib.mkIf osConfig.services.pipewire.enable "pipewire-pulse";
 
             # Make MPD and other MPRIS controller compatible
             mpd-mpris.enable = true;
