@@ -14,6 +14,9 @@
 
         # Declare SSH client configuration
         settings = {
+            # Keep decrypted keys in `ssh-agent` for 4 hours
+            "*".AddKeysToAgent = "4h";
+
             # Shortcut for Adventurers' Update 2 Server
             adventurers-server.HostName = "10.144.144.10";
 
