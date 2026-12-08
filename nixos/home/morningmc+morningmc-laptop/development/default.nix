@@ -39,15 +39,33 @@
                 # Use full version of Git to include libsecret credential helper
                 package = pkgs.gitFull;
 
+                # Configure Git to sign commits & tags
+                signing = {
+                    # Use SSH keys for signatures
+                    format = "ssh";
+
+                    # Declare the default signing key
+                    key = "~/.ssh/git-sign.pem.pub";
+
+                    # Sign commits & tags by default
+                    signByDefault = true;
+
+                    # Declare the SSH public keys trusted when verifying signed commits & tags
+                    allowedSigners = builtins.readFile ./git-allowed-signers;
+                };
+
                 # Manage Git config with Home Manager
                 settings = {
+                    # Specify user identity information
                     user.name = "MorningMC";
-                    user.email = "github@momc.qzz.io";
+                    user.email = "git@morningmc.link";
+
+                    # Repository-related settings
+                    init.defaultBranch = "main";
+                    pull.rebase = true; # Maintain a linear commit history
 
                     core.hooksPath = config.xdg.configHome + "/scripts/githooks";
                     credential.helper = "libsecret";
-                    init.defaultBranch = "main";
-                    pull.rebase = false;
                 };
             };
 
