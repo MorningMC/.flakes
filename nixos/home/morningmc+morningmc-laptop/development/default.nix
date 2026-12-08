@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }: {
+{ config, lib, pkgs, ... }: {
     users.users.morningmc.packages = with pkgs; [
         # Build tools
         gcc
@@ -29,63 +29,61 @@
     # Allow the user to access serial TTYs
     users.users.morningmc.extraGroups = [ "dialout" ];
 
-    home-manager.users.morningmc = { config, ... }: {
-        programs = {
-            # Enable Git
-            git = {
-                enable = true;
-                lfs.enable = true; # Enable Large File Support
+    home-manager.users.morningmc.programs = {
+        # Enable Git
+        git = {
+            enable = true;
+            lfs.enable = true; # Enable Large File Support
 
-                # Use full version of Git to include libsecret credential helper
-                package = pkgs.gitFull;
+            # Use full version of Git to include libsecret credential helper
+            package = pkgs.gitFull;
 
-                # Configure Git to sign commits & tags
-                signing = {
-                    # Use SSH keys for signatures
-                    format = "ssh";
+            # Configure Git to sign commits & tags
+            signing = {
+                # Use SSH keys for signatures
+                format = "ssh";
 
-                    # Declare the default signing key
-                    key = "~/.ssh/git-sign.pem.pub";
+                # Declare the default signing key
+                key = "~/.ssh/git-sign.pem.pub";
 
-                    # Sign commits & tags by default
-                    signByDefault = true;
+                # Sign commits & tags by default
+                signByDefault = true;
 
-                    # Declare the SSH public keys trusted when verifying signed commits & tags
-                    allowedSigners = builtins.readFile ./git-allowed-signers;
-                };
-
-                # Manage Git config with Home Manager
-                settings = {
-                    # Specify user identity information
-                    user.name = "MorningMC";
-                    user.email = "git@morningmc.link";
-
-                    # Repository-related settings
-                    init.defaultBranch = "main";
-                    pull.rebase = true; # Maintain a linear commit history
-
-                    core.hooksPath = config.xdg.configHome + "/scripts/githooks";
-                    credential.helper = "libsecret";
-                };
+                # Declare the SSH public keys trusted when verifying signed commits & tags
+                allowedSigners = builtins.readFile ./git-allowed-signers;
             };
 
-            # Enable LazyGit
-            lazygit.enable = true;
+            # Manage Git config with Home Manager
+            settings = {
+                # Specify user identity information
+                user.name = "MorningMC";
+                user.email = "git@morningmc.link";
 
-            # Enable latest JDK as default
-            java.enable = true;
-            java.package = pkgs.jdk25; # JDK 25 is the current latest
+                # Repository-related settings
+                init.defaultBranch = "main";
+                pull.rebase = true; # Maintain a linear commit history
+
+                core.hooksPath = config.home-manager.users.morningmc.xdg.configHome + "/scripts/githooks";
+                credential.helper = "libsecret";
+            };
         };
 
-        # Expose all language runtimes to static paths to avoid broken paths in IDEs after system rebuilds
-        home.file = {
-            # JDKs
-            ".local/lib/jdk25".source = pkgs.jdk25;
-            ".local/lib/jdk21".source = pkgs.jdk21;
-            ".local/lib/jdk17".source = pkgs.jdk17;
+        # Enable LazyGit
+        lazygit.enable = true;
 
-            # Python runtimes
-            ".local/lib/python3".source = pkgs.python3;
-        };
+        # Enable latest JDK as default
+        java.enable = true;
+        java.package = pkgs.jdk25; # JDK 25 is the current latest
+    };
+
+    # Expose all language runtimes to static paths to avoid broken paths in IDEs after system rebuilds
+    home-manager.users.morningmc.home.file = {
+        # JDKs
+        ".local/lib/jdk25".source = pkgs.jdk25;
+        ".local/lib/jdk21".source = pkgs.jdk21;
+        ".local/lib/jdk17".source = pkgs.jdk17;
+
+        # Python runtimes
+        ".local/lib/python3".source = pkgs.python3;
     };
 }
