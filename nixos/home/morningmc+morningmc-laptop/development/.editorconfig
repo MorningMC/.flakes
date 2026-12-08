@@ -1,0 +1,3 @@
+# Certain files need to adhere specific format. Ignore line length limits on them.
+[git-allowed-signers]
+max_line_length = unset
