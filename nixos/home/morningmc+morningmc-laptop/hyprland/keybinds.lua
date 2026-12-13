@@ -253,18 +253,10 @@ hl.define_submap("power", "reset", function()
 	)
 
 	-- Suspend the system
-	hl.bind(
-		"S",
-		hl.dsp.exec_cmd("systemctl suspend"),
-		common_flag
-	)
+	hl.bind("S", hl.dsp.exec_cmd("systemctl suspend"), common_flag)
 
 	-- Hibernate the system
-	hl.bind(
-		"H",
-		hl.dsp.exec_cmd("systemctl hibernate"),
-		common_flag
-	)
+	hl.bind("H", hl.dsp.exec_cmd("systemctl hibernate"), common_flag)
 
 	-- Escape from power submap (trigger when key release)
 	hl.bind("catchall", hl.dsp.submap("reset"), { locked = true, release = true })
