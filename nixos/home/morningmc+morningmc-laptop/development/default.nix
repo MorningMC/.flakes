@@ -44,7 +44,7 @@
                 format = "ssh";
 
                 # Declare the default signing key
-                key = "~/.ssh/git-sign.pem.pub";
+                key = "~/.ssh/git_sign.pub";
 
                 # Sign commits & tags by default
                 signByDefault = true;
@@ -63,8 +63,11 @@
                 init.defaultBranch = "main";
                 pull.rebase = true; # Maintain a linear commit history
 
-                core.hooksPath = config.home-manager.users.morningmc.xdg.configHome + "/scripts/githooks";
+                # Use libsecret as the Git credential helper
                 credential.helper = "libsecret";
+
+                # Register global hooks
+                core.hooksPath = config.home-manager.users.morningmc.xdg.configHome + "/scripts/githooks";
             };
         };
 
