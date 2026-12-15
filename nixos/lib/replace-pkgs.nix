@@ -3,8 +3,9 @@
 /**
     # Description
     Replace variables encoded as `@name@` in a file with the specified values, while automatically translate derivations
-    to their executable paths. Values that are not derivations are substituted as they are. This differs with
-    `pkgs.replaceVars`, which does not translate the derivations.
+    to their executable paths. Note that the executable name will be the attribute key in `replacements` parameter
+    instead of the `meta.mainProgram` defined in the derivation. Values that are not derivations are substituted as they
+    are. This behavior differs with `pkgs.replaceVars`, which does not translate the derivations.
 
     # Inputs
     `src`
@@ -21,6 +22,6 @@
 */
 src: replacements: let
     # Get the executable path of `value` if `value` is a derivation, or keep it as it is otherwise.
-    getExeIfDrv = value: if lib.isDerivation value then lib.getExe value else value;
+    getExeIfDrv = name: value: if lib.isDerivation value then lib.getExe' value name else value;
 in
-pkgs.replaceVars src (lib.mapAttrs (_: getExeIfDrv) replacements)
+pkgs.replaceVars src (lib.mapAttrs getExeIfDrv replacements)

@@ -20,7 +20,7 @@
                 replacePkgs = import ../../../lib/replace-pkgs.nix { inherit lib pkgs; };
 
                 # Declare shell scripts used
-                googleLensSearch = pkgs.writeShellApplication {
+                google-lens-search = pkgs.writeShellApplication {
                     name = "google-lens-search";
                     text = ./google-lens-search.sh;
                     runtimeInputs = with pkgs; [
@@ -31,7 +31,7 @@
                         config.programs.noctalia.package # Requires Noctalia IPC
                     ];
                 };
-                ocrProcess = pkgs.writers.writePython3Bin "ocr-process" {
+                ocr-process = pkgs.writers.writePython3Bin "ocr-process" {
                     # Declare Python dependencies
                     libraries = with pkgs.python3Packages; [
                         rapidocr
@@ -48,7 +48,7 @@
                 autostart = ./autostart.lua;
                 rules = ./rules.lua;
                 keybinds = replacePkgs ./keybinds.lua {
-                    inherit googleLensSearch ocrProcess;
+                    inherit google-lens-search ocr-process;
                     inherit (pkgs) hyprpicker hyprshutdown feh;
 
                     noctalia = config.programs.noctalia.package;
