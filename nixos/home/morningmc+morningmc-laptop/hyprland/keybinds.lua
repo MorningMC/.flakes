@@ -131,6 +131,9 @@ hl.define_submap("screenshot", "reset", function()
 	-- Take regional screenshot & extract text to clipboard
 	hl.bind("SHIFT + R", noctalia_pipe_screenshot("@ocr-process@"))
 
+	-- Scan QR code on the screen
+	hl.bind("CTRL + R", noctalia_pipe_screenshot("@zbarimg@ -q --raw - | @wl-copy@"))
+
 	-- Take regional screenshot & pin it on the screen
 	hl.bind("D", noctalia_pipe_screenshot("@feh@ -"))
 

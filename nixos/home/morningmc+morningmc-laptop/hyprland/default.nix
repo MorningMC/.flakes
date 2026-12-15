@@ -51,6 +51,9 @@
                     inherit google-lens-search ocr-process;
                     inherit (pkgs) hyprpicker hyprshutdown feh;
 
+                    zbarimg = pkgs.zbar;
+                    wl-copy = pkgs.wl-clipboard;
+
                     noctalia = config.programs.noctalia.package;
                     calculator = config.programs.qalculate.package;
                     wl-kbptr = pkgs.wl-kbptr.overrideAttrs {
