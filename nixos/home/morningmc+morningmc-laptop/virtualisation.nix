@@ -50,6 +50,12 @@
         autoStart = false;
     };
 
+    # Accept traffics in container bridge interface unconditionally. This is required for VMs inside the containers to
+    # access the Internet normally.
+    networking.firewall.trustedInterfaces = [
+        (if config.virtualisation.oci-containers.backend == "docker" then "docker0" else "podman0")
+    ];
+
     # Enable dynamic CDI configuration for NVIDIA devices
     hardware.nvidia-container-toolkit.enable = config.hardware.nvidia.enabled;
 }

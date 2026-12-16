@@ -12,9 +12,6 @@
     # Use modern nftables to replace iptables
     networking.nftables.enable = true;
 
-    # Enable FirewallD
-    services.firewalld.enable = true;
-
     # Enable network name resolution daemon
     services.resolved = {
         enable = true;
