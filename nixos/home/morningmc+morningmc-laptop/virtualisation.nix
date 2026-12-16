@@ -35,11 +35,12 @@
             "${config.users.users.morningmc.home}:/shared"
         ];
 
-        # Declare ports mapped to the container
+        # Declare network ports to publish from the container
         ports = [
-            "8006:8006"
-            "3389:3389/tcp"
-            "3389:3389/udp"
+            # Only publish to localhost to prevent remote access to the VM
+            "127.0.0.1:8006:8006"
+            "127.0.0.1:3389:3389/tcp"
+            "127.0.0.1:3389:3389/udp"
         ];
 
         # Specify stop grace period
