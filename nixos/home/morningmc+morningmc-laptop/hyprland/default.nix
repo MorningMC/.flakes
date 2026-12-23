@@ -55,7 +55,7 @@
                     wl-copy = pkgs.wl-clipboard;
 
                     noctalia = config.programs.noctalia.package;
-                    calculator = config.programs.qalculate.package;
+                    qalculate-qt = config.programs.qalculate.package;
                     wl-kbptr = pkgs.wl-kbptr.overrideAttrs {
                         src = pkgs.fetchFromGitHub {
                             owner = "moverest";

@@ -86,7 +86,7 @@ hl.bind(main_mod .. " + P", hl.dsp.exec_cmd("pwvucontrol"))
 hl.bind(main_mod .. " + SHIFT + P", hl.dsp.exec_cmd("crosspipe"))
 
 -- Open calculator
-hl.bind(main_mod .. " + Q", hl.dsp.exec_cmd("@calculator@"))
+hl.bind(main_mod .. " + Q", hl.dsp.exec_cmd("@qalculate-qt@"))
 
 -- Pick color
 hl.bind(main_mod .. " + O", hl.dsp.exec_cmd("@hyprpicker@ -a"))
