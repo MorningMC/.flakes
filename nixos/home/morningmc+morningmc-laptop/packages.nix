@@ -6,13 +6,14 @@
         kdePackages.dolphin # File explorer
         kdePackages.filelight # Inspect filesystem usage
         libreoffice # Office suite
-        weechat # IRC client
+        webcamoid # Webcam capture
+        curl
+        freerdp # RDP client
+
+        # Social media
         qq
         wechat
-        webcamoid # Webcam capture
-
-        # Command-line helpers
-        curl
+        weechat # IRC client
 
         # Creative stuff
         blender
